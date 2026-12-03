@@ -333,40 +333,38 @@
 
 <script>
 // Calendario de Nómina Catorcenal (Viernes cada 2 semanas, avanzando un mes adelantado para cubrir gastos)
-// Hoy es 3 Dic 2026: estamos en el ciclo de Diciembre (Alpha: 13 Nov, Omega: 25 Nov)
-// El siguiente ciclo es Enero 2027 (Alpha: 11 Dic 2026, Omega: 24 Dic 2026), Febrero 2027 (08 Ene / 22 Ene), Marzo 2027 (05 Feb / 19 Feb), etc.
+// Hoy es 3 Dic 2026: los cobros de Nov (13 y 25) ya pasaron, así que ya toca preparar Enero 2027 (cobros 11 Dic y 24 Dic)
 const calendarioNomina = {
-    "Diciembre 2026": { q1: "13 Nov 2026", q2: "25 Nov 2026", fechaInicio: "2026-11-13", fechaFin: "2026-12-10", mIdx: 11, esPar: true, yr: 2026 },
-    "Enero 2027":     { q1: "11 Dic 2026", q2: "24 Dic 2026", fechaInicio: "2026-12-11", fechaFin: "2027-01-07", mIdx: 0,  esPar: false, yr: 2027 },
-    "Febrero 2027":   { q1: "08 Ene 2027", q2: "22 Ene 2027", fechaInicio: "2027-01-08", fechaFin: "2027-02-04", mIdx: 1,  esPar: true, yr: 2027 },
-    "Marzo 2027":     { q1: "05 Feb 2027", q2: "19 Feb 2027", fechaInicio: "2027-02-05", fechaFin: "2027-03-04", mIdx: 2,  esPar: false, yr: 2027 },
-    "Abril 2027":     { q1: "05 Mar 2027", q2: "19 Mar 2027", fechaInicio: "2027-03-05", fechaFin: "2027-04-01", mIdx: 3,  esPar: true, yr: 2027 },
-    "Mayo 2027":      { q1: "02 Abr 2027", q2: "16 Abr 2027", fechaInicio: "2027-04-02", fechaFin: "2027-04-29", mIdx: 4,  esPar: false, yr: 2027 },
-    "Junio 2027":     { q1: "30 Abr 2027", q2: "14 May 2027", fechaInicio: "2027-04-30", fechaFin: "2027-05-27", mIdx: 5,  esPar: true, yr: 2027 },
-    "Julio 2027":     { q1: "28 May 2027", q2: "11 Jun 2027", fechaInicio: "2027-05-28", fechaFin: "2027-06-24", mIdx: 6,  esPar: false, yr: 2027 },
-    "Agosto 2027":    { q1: "25 Jun 2027", q2: "09 Jul 2027", fechaInicio: "2027-06-25", fechaFin: "2027-07-22", mIdx: 7,  esPar: true, yr: 2027 },
-    "Septiembre 2027":{ q1: "23 Jul 2027", q2: "06 Ago 2027", fechaInicio: "2027-07-23", fechaFin: "2027-08-19", mIdx: 8,  esPar: false, yr: 2027 },
-    "Octubre 2027":   { q1: "20 Ago 2027", q2: "03 Sep 2027", fechaInicio: "2027-08-20", fechaFin: "2027-09-16", mIdx: 9,  esPar: true, yr: 2027 },
-    "Noviembre 2027": { q1: "17 Sep 2027", q2: "01 Oct 2027", fechaInicio: "2027-09-17", fechaFin: "2027-10-14", mIdx: 10, esPar: false, yr: 2027 },
-    "Diciembre 2027": { q1: "15 Oct 2027", q2: "29 Oct 2027", fechaInicio: "2027-10-15", fechaFin: "2027-11-11", mIdx: 11, esPar: true, yr: 2027 }
+    "Diciembre 2026": { q1: "13 Nov 2026", q2: "25 Nov 2026", fechaFinCiclo: "2026-11-28", mIdx: 11, esPar: true, yr: 2026 },
+    "Enero 2027":     { q1: "11 Dic 2026", q2: "24 Dic 2026", fechaFinCiclo: "2026-12-27", mIdx: 0,  esPar: false, yr: 2027 },
+    "Febrero 2027":   { q1: "08 Ene 2027", q2: "22 Ene 2027", fechaFinCiclo: "2027-01-25", mIdx: 1,  esPar: true, yr: 2027 },
+    "Marzo 2027":     { q1: "05 Feb 2027", q2: "19 Feb 2027", fechaFinCiclo: "2027-02-22", mIdx: 2,  esPar: false, yr: 2027 },
+    "Abril 2027":     { q1: "05 Mar 2027", q2: "19 Mar 2027", fechaFinCiclo: "2027-03-22", mIdx: 3,  esPar: true, yr: 2027 },
+    "Mayo 2027":      { q1: "02 Abr 2027", q2: "16 Abr 2027", fechaFinCiclo: "2027-04-19", mIdx: 4,  esPar: false, yr: 2027 },
+    "Junio 2027":     { q1: "30 Abr 2027", q2: "14 May 2027", fechaFinCiclo: "2027-05-17", mIdx: 5,  esPar: true, yr: 2027 },
+    "Julio 2027":     { q1: "28 May 2027", q2: "11 Jun 2027", fechaFinCiclo: "2027-06-14", mIdx: 6,  esPar: false, yr: 2027 },
+    "Agosto 2027":    { q1: "25 Jun 2027", q2: "09 Jul 2027", fechaFinCiclo: "2027-07-12", mIdx: 7,  esPar: true, yr: 2027 },
+    "Septiembre 2027":{ q1: "23 Jul 2027", q2: "06 Ago 2027", fechaFinCiclo: "2027-08-09", mIdx: 8,  esPar: false, yr: 2027 },
+    "Octubre 2027":   { q1: "20 Ago 2027", q2: "03 Sep 2027", fechaFinCiclo: "2027-09-06", mIdx: 9,  esPar: true, yr: 2027 },
+    "Noviembre 2027": { q1: "17 Sep 2027", q2: "01 Oct 2027", fechaFinCiclo: "2027-10-04", mIdx: 10, esPar: false, yr: 2027 },
+    "Diciembre 2027": { q1: "15 Oct 2027", q2: "29 Oct 2027", fechaFinCiclo: "2027-11-01", mIdx: 11, esPar: true, yr: 2027 }
 };
 
 const listaPeriodos = Object.keys(calendarioNomina);
 const USD_FX_2027 = 19.71;
 
-// Detecta automáticamente en qué nómina vamos según la fecha actual
+// Detecta automáticamente en qué nómina vamos (3 días después de Q2 avanza al siguiente mes)
 function obtenerNominaActual() {
     const hoy = new Date();
     hoy.setHours(0, 0, 0, 0);
 
     for (const [periodo, info] of Object.entries(calendarioNomina)) {
-        const inicio = new Date(info.fechaInicio + 'T00:00:00');
-        const fin = new Date(info.fechaFin + 'T23:59:59');
-        if (hoy >= inicio && hoy <= fin) {
+        const finCiclo = new Date(info.fechaFinCiclo + 'T23:59:59');
+        if (hoy <= finCiclo) {
             return periodo;
         }
     }
-    return "Diciembre 2026";
+    return "Diciembre 2027";
 }
 
 let mesActual = obtenerNominaActual();
@@ -474,13 +472,17 @@ function generarPlantillaMes2027(periodoNombre) {
     const q2Salud = [
         { n: "Tiras azúcar (Q2)", d: "Lun Q2", v: 360, op: false, p: false },
         { n: "Ácido Alfa Lipoico", d: "Día 22", v: 320, op: false, p: false },
-        { n: "Medicina Extra", d: "Día 24", v: 600, op: false, p: false }
+        { n: "Medicina Extra", d: "Q2", v: 600, op: false, p: false }
     ];
 
     const q2Vivienda = [
         { n: "Renta Casa (2da mitad)", d: "Día 20", v: 4000, op: false, p: false },
         { n: "Luz", d: "Día 11", v: 400, op: false, p: false }
     ];
+    // CFE Bimestral cada 2 meses (Oct -> Dic, Feb, Abr, Jun, Ago, Oct)
+    if (esPar) {
+        q2Vivienda.push({ n: "CFE (Bimestral)", d: "Día 24", v: 1200, op: false, p: false });
+    }
 
     const q2Ahorro = [
         { n: "Ahorro 2da Quincena (BTC Ellipal)", d: "Día 30", v: 1000, op: false, p: false }
@@ -701,7 +703,8 @@ function esItemDeAhorro(sec, it) {
 
 function updateTopStats() {
     const data = appData[mesActual];
-    const sueldoQuincenal = 16500;
+    const sueldoQ1 = 17600;
+    const sueldoQ2 = 18200;
 
     // Tarjeta Crédito
     let deudaCalculada = 0;
@@ -711,23 +714,35 @@ function updateTopStats() {
     document.getElementById('cc-limite-disponible').innerText = `$${disponibleReal.toLocaleString('es-MX', {minimumFractionDigits: 0, maximumFractionDigits: 2})}`;
     document.getElementById('cc-saldo-final').innerText = `$${data.ccDeuda.toLocaleString('es-MX', {minimumFractionDigits: 0, maximumFractionDigits: 2})}`;
 
-    // Quincena 1
+    // Quincena 1 (Sueldo base $17,600 - suma total de todas las secciones de Q1)
     let gastosQ1Base = 0;
     if (data.q1) {
-        data.q1.forEach(sec => { sec.items.forEach(it => { gastosQ1Base += Number(it.v) || 0; }); });
+        data.q1.forEach(sec => {
+            if (sec.items) {
+                sec.items.forEach(it => { gastosQ1Base += Number(it.v) || 0; });
+            }
+        });
     }
-    let q1DisponibleReal = sueldoQuincenal - gastosQ1Base;
+    let q1DisponibleReal = sueldoQ1 - gastosQ1Base;
     document.getElementById('lbl-q1-gastos').innerText = `$${gastosQ1Base.toLocaleString('es-MX', {minimumFractionDigits: 0, maximumFractionDigits: 2})}`;
-    document.getElementById('lbl-q1-libre').innerText = `$${q1DisponibleReal.toLocaleString('es-MX', {minimumFractionDigits: 0, maximumFractionDigits: 2})}`;
+    const elLibreQ1 = document.getElementById('lbl-q1-libre');
+    elLibreQ1.innerText = `$${q1DisponibleReal.toLocaleString('es-MX', {minimumFractionDigits: 0, maximumFractionDigits: 2})}`;
+    elLibreQ1.style.color = q1DisponibleReal < 0 ? 'var(--credit)' : 'var(--ok)';
 
-    // Quincena 2
+    // Quincena 2 (Sueldo base $18,200 - suma total de todas las secciones de Q2)
     let gastosQ2Base = 0;
     if (data.q2) {
-        data.q2.forEach(sec => { sec.items.forEach(it => { gastosQ2Base += Number(it.v) || 0; }); });
+        data.q2.forEach(sec => {
+            if (sec.items) {
+                sec.items.forEach(it => { gastosQ2Base += Number(it.v) || 0; });
+            }
+        });
     }
-    let q2DisponibleReal = sueldoQuincenal - gastosQ2Base;
+    let q2DisponibleReal = sueldoQ2 - gastosQ2Base;
     document.getElementById('lbl-q2-gastos').innerText = `$${gastosQ2Base.toLocaleString('es-MX', {minimumFractionDigits: 0, maximumFractionDigits: 2})}`;
-    document.getElementById('lbl-q2-libre').innerText = `$${q2DisponibleReal.toLocaleString('es-MX', {minimumFractionDigits: 0, maximumFractionDigits: 2})}`;
+    const elLibreQ2 = document.getElementById('lbl-q2-libre');
+    elLibreQ2.innerText = `$${q2DisponibleReal.toLocaleString('es-MX', {minimumFractionDigits: 0, maximumFractionDigits: 2})}`;
+    elLibreQ2.style.color = q2DisponibleReal < 0 ? 'var(--credit)' : 'var(--ok)';
 
     // Bonos
     let descuentoLimpieza = 0;
